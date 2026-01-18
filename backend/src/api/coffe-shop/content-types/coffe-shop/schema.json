@@ -1,0 +1,70 @@
+{
+  "kind": "collectionType",
+  "collectionName": "coffe_shops",
+  "info": {
+    "singularName": "coffe-shop",
+    "pluralName": "coffe-shops",
+    "displayName": "coffe_shop"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_coffe_shop": {
+      "type": "string"
+    },
+    "nama_coffeshop": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "tahun_berdiri": {
+      "type": "date"
+    },
+    "status_usaha": {
+      "type": "enumeration",
+      "enum": [
+        "aktif",
+        "tidak aktif"
+      ]
+    },
+    "pemilik": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::pemilik.pemilik",
+      "inversedBy": "coffe_shop"
+    },
+    "lokasi": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lokasi.lokasi",
+      "inversedBy": "coffe_shop"
+    },
+    "operasional": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::operasional.operasional",
+      "inversedBy": "coffe_shop"
+    },
+    "meenus": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::meenu.meenu",
+      "mappedBy": "coffe_shop"
+    },
+    "transaksis": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::transaksi.transaksi",
+      "mappedBy": "coffe_shop"
+    },
+    "karyawans": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::karyawan.karyawan",
+      "mappedBy": "coffe_shop"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "lokasis",
+  "info": {
+    "singularName": "lokasi",
+    "pluralName": "lokasis",
+    "displayName": "lokasi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_lokasi": {
+      "type": "string"
+    },
+    "alamat": {
+      "type": "string"
+    },
+    "kota": {
+      "type": "string"
+    },
+    "povinsi": {
+      "type": "string"
+    },
+    "coffe_shop": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::coffe-shop.coffe-shop",
+      "mappedBy": "lokasi"
+    }
+  }
+}

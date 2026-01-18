@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "karyawans",
+  "info": {
+    "singularName": "karyawan",
+    "pluralName": "karyawans",
+    "displayName": "karyawan"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_karyawan": {
+      "type": "string"
+    },
+    "nama_karyawan": {
+      "type": "string"
+    },
+    "jabatan": {
+      "type": "enumeration",
+      "enum": [
+        "barista",
+        "kasir",
+        "dapur",
+        "media",
+        "supervisor"
+      ]
+    },
+    "status_karyawan": {
+      "type": "enumeration",
+      "enum": [
+        "aktif",
+        "nonaktif"
+      ]
+    },
+    "coffe_shop": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::coffe-shop.coffe-shop",
+      "inversedBy": "karyawans"
+    },
+    "operasional": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::operasional.operasional",
+      "inversedBy": "karyawans"
+    },
+    "sesi_kerja": {
+      "type": "enumeration",
+      "enum": [
+        "pagi",
+        "malam",
+        "sore"
+      ]
+    }
+  }
+}

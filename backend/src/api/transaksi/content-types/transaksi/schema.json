@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "transaksis",
+  "info": {
+    "singularName": "transaksi",
+    "pluralName": "transaksis",
+    "displayName": "transaksi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_transaksi": {
+      "type": "string"
+    },
+    "tanggal": {
+      "type": "date"
+    },
+    "total_harga": {
+      "type": "decimal"
+    },
+    "metode_pembayaran": {
+      "type": "enumeration",
+      "enum": [
+        "tunai",
+        "qris",
+        "debit"
+      ]
+    },
+    "status_transaksi": {
+      "type": "enumeration",
+      "enum": [
+        "selesai",
+        "batal"
+      ]
+    },
+    "coffe_shop": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::coffe-shop.coffe-shop",
+      "inversedBy": "transaksis"
+    },
+    "detail_transaksi": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::detail-transaksi.detail-transaksi",
+      "mappedBy": "transaksi"
+    },
+    "nama_pelanggan": {
+      "type": "string"
+    },
+    "menus": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::meenu.meenu",
+      "mappedBy": "transaksi"
+    }
+  }
+}

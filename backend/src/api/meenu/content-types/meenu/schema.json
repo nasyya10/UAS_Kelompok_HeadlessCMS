@@ -1,0 +1,73 @@
+{
+  "kind": "collectionType",
+  "collectionName": "meenus",
+  "info": {
+    "singularName": "meenu",
+    "pluralName": "meenus",
+    "displayName": "menu"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_menu": {
+      "type": "string"
+    },
+    "nama_menu": {
+      "type": "string"
+    },
+    "coffe": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "menu": {
+      "type": "string"
+    },
+    "kategori": {
+      "type": "enumeration",
+      "enum": [
+        "coffee",
+        "non_coffee",
+        "snack"
+      ]
+    },
+    "harga": {
+      "type": "decimal"
+    },
+    "status_menu": {
+      "type": "enumeration",
+      "enum": [
+        "tersedia",
+        "habis"
+      ]
+    },
+    "coffe_shop": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::coffe-shop.coffe-shop",
+      "inversedBy": "meenus"
+    },
+    "detail_transaksi": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::detail-transaksi.detail-transaksi",
+      "inversedBy": "menus"
+    },
+    "transaksi": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::transaksi.transaksi",
+      "inversedBy": "menus"
+    },
+    "stock_menu": {
+      "type": "string"
+    }
+  }
+}

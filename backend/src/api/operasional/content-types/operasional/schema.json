@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "operasionals",
+  "info": {
+    "singularName": "operasional",
+    "pluralName": "operasionals",
+    "displayName": "operasional"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_operasional": {
+      "type": "string"
+    },
+    "jam_buka": {
+      "type": "time"
+    },
+    "jam_tutup": {
+      "type": "time"
+    },
+    "hari_buka": {
+      "type": "date"
+    },
+    "coffe_shop": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::coffe-shop.coffe-shop",
+      "mappedBy": "operasional"
+    },
+    "karyawans": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::karyawan.karyawan",
+      "mappedBy": "operasional"
+    }
+  }
+}

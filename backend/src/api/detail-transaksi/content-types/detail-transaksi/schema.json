@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "detail_transaksis",
+  "info": {
+    "singularName": "detail-transaksi",
+    "pluralName": "detail-transaksis",
+    "displayName": "detail_transaksi"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "id_detail": {
+      "type": "string"
+    },
+    "jumlah": {
+      "type": "integer"
+    },
+    "subtotal": {
+      "type": "decimal"
+    },
+    "menus": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::meenu.meenu",
+      "mappedBy": "detail_transaksi"
+    },
+    "transaksi": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::transaksi.transaksi",
+      "inversedBy": "detail_transaksi"
+    }
+  }
+}
